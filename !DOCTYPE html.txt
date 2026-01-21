@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 💕</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <img src="gatito.png" alt="gatito cute" class="cute-img" id="gatito">
+
+    <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
+
+    <button id="playMusicBtn" onclick="playMusic()">Escuchar canción 🎧</button>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Sí 💕</button>
+        <button id="noBtn" onmouseover="noHover()">No 💔</button>
+    </div>
+
+    <p id="message"></p>
+
+    <div id="player" style="display:none;"></div>
+</div>
+
+<script>
+  // YouTube API
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.body.appendChild(tag);
+
+  var player;
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      height: '0',
+      width: '0',
+      videoId: 'b3rNUhDqciM',
+      playerVars: {
+        autoplay: 0,
+        controls: 0
+      }
+    });
+  }
+
+  function playMusic() {
+    if (player) {
+      player.playVideo();
+      document.getElementById("playMusicBtn").style.display = "none";
+    }
+  }
+
+  function sayYes() {
+    document.getElementById("message").innerHTML =
+    "🥰 Sabía que dirías que sí 💖🐱";
+    document.getElementById("gatito").src = "gatito.png";
+  }
+
+  function noHover() {
+    document.getElementById("gatito").src = "gatito_triste.png";
+  }
+</script>
+
+</body>
+</html>
